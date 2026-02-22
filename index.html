@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELVET | Premium Experience</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #ff3366, #ff6b3b);
+            border-radius: 10px;
+        }
+
+        /* Navigation - Glassmorphism Style */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .navbar.scrolled {
+            padding: 1rem 3rem;
+            background: rgba(0, 0, 0, 0.95);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff3366, #ff6b3b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(135deg, #ff3366, #ff6b3b);
+            transition: width 0.3s ease;
+        }
+
+        .logo:hover::after {
+            width: 100%;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: 0.3s;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(135deg, #ff3366, #ff6b3b);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::before {
+            width: 100%;
+        }
+
+        .nav-menu a:hover {
+            color: #ff3366;
+            transform: translateY(-2px);
+        }
+
+        .menu-toggle {
+            display: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&h=900&fit=crop') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,51,102,0.2), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            100% { left: 100%; }
+        }
+
+        .hero-content {
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+            text-shadow: 2px 2px 20px rgba(255,51,102,0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            color: #ccc;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-content .glow {
+            color: #ff3366;
+            text-shadow: 0 0 20px #ff3366;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section {
+            margin-bottom: 6rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, #ff3366, #ff6b3b);
+            border-radius: 2px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 70px;
+            width: 30px;
+            height: 4px;
+            background: rgba(255,51,102,0.3);
+            border-radius: 2px;
+        }
+
+        /* Premium Slideshow */
+        .slideshow-container {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            height: 600px;
+        }
+
+        .slides {
+            position: relative;
+            height: 100%;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+        }
+
+        .slide-content {
+            position: absolute;
+            bottom: 50px;
+            left: 50px;
+            color: white;
+            z-index: 2;
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.6s ease 0.3s;
+        }
+
+        .slide.active .slide-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .slide-content h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .slide-content p {
+            font-size: 1.1rem;
+            color: #ccc;
+        }
+
+        .slide-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .slide-btn:hover {
+            background: #ff3366;
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 0 30px #ff3366;
+        }
+
+        .prev {
+            left: 20px;
+        }
+
+        .next {
+            right: 20px;
+        }
+
+        .dots-container {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .dot.active {
+            background: #ff3366;
+            transform: scale(1.3);
+            box-shadow: 0 0 20px #ff3366;
+        }
+
+        /* Accordion - Premium Style */
+        .accordion-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .accordion-item {
+            background: rgba(255,255,255,0.03);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            border-color: #ff3366;
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255,51,102,0.2);
+        }
+
+        .accordion-header {
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.05);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.3s;
+        }
+
+        .accordion-header h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .accordion-header span {
+            font-size: 1.5rem;
+            color: #ff3366;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-header span {
+            transform: rotate(45deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(0,0,0,0.3);
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 200px;
+        }
+
+        .accordion-content p {
+            padding: 1.5rem;
+            color: #aaa;
+            line-height: 1.8;
+        }
+
+        /* Premium Contact Form */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            background: linear-gradient(145deg, #111111, #0a0a0a);
+            border-radius: 30px;
+            padding: 4rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            color: #aaa;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(255,255,255,0.03);
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .info-item:hover {
+            background: rgba(255,51,102,0.1);
+            transform: translateX(10px);
+        }
+
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #ff3366, #ff6b3b);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255,255,255,0.03);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group label {
+            position: absolute;
+            left: 1rem;
+            top: 1rem;
+            color: #888;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            background: #111;
+            padding: 0 0.5rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #ff3366;
+            outline: none;
+            box-shadow: 0 0 30px rgba(255,51,102,0.2);
+        }
+
+        .form-group input:focus ~ label,
+        .form-group textarea:focus ~ label,
+        .form-group input:not(:placeholder-shown) ~ label,
+        .form-group textarea:not(:placeholder-shown) ~ label {
+            top: -0.5rem;
+            left: 0.8rem;
+            font-size: 0.8rem;
+            color: #ff3366;
+        }
+
+        .error-message {
+            color: #ff3366;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            padding-left: 1rem;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .error-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        input.error, textarea.error {
+            border-color: #ff3366;
+            animation: shake 0.3s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff3366, #ff6b3b);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255,51,102,0.4);
+        }
+
+        .success-animation {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(46, 204, 113, 0.1);
+            border-radius: 15px;
+            border: 1px solid #2ecc71;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .success-animation.show {
+            display: block;
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .checkmark {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #2ecc71;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(46,204,113,0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(46,204,113,0); }
+            100% { box-shadow: 0 0 0 0 rgba(46,204,113,0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .accordion-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+                padding: 2rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: #0a0a0a;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: left 0.3s ease;
+                gap: 2rem;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .slideshow-container {
+                height: 400px;
+            }
+            
+            .slide-content h3 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="logo">VELVET</div>
+        <div class="menu-toggle" onclick="toggleMenu()">✧</div>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>VELVET <span class="glow">EDGE</span></h1>
+                <p>EXPERIENCE THE EXTRAORDINARY</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Gallery Section with Premium Slideshow -->
+        <section id="gallery" class="section">
+            <h2 class="section-title">Featured Works</h2>
+            <div class="slideshow-container">
+                <div class="slides">
+                    <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1541746972996-4e0b0f43e02a?w=1200&h=800&fit=crop')">
+                        <div class="slide-content">
+                            <h3>Mountain Majesty</h3>
+                            <p>Experience the thrill of the peaks</p>
+                        </div>
+                    </div>
+                    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1200&h=800&fit=crop')">
+                        <div class="slide-content">
+                            <h3>Lake Serenity</h3>
+                            <p>Find peace in nature's mirror</p>
+                        </div>
+                    </div>
+                    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1200&h=800&fit=crop')">
+                        <div class="slide-content">
+                            <h3>Forest Dreams</h3>
+                            <p>Where magic meets reality</p>
+                        </div>
+                    </div>
+                    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1533104816931-20fa691ff6ca?w=1200&h=800&fit=crop')">
+                        <div class="slide-content">
+                            <h3>Urban Nights</h3>
+                            <p>The city that never sleeps</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="slide-btn prev" onclick="changeSlide(-1)">‹</button>
+                <button class="slide-btn next" onclick="changeSlide(1)">›</button>
+                <div class="dots-container" id="dotsContainer"></div>
+            </div>
+        </section>
+
+        <!-- Services Section with Premium Accordion -->
+        <section id="services" class="section">
+            <h2 class="section-title">Premium Services</h2>
+            <div class="accordion-grid">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3>Digital Excellence</h3>
+                        <span>+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Transform your digital presence with our cutting-edge solutions. From stunning websites to powerful apps, we bring your vision to life with premium quality and innovation.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3>Creative Design</h3>
+                        <span>+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Unleash your brand's potential with our award-winning design team. We create visual experiences that captivate, engage, and leave lasting impressions.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3>Strategic Marketing</h3>
+                        <span>+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Dominate your market with data-driven strategies. Our marketing experts craft campaigns that convert and build lasting customer relationships.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3>Tech Innovation</h3>
+                        <span>+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Stay ahead of the curve with emerging technologies. From AI to blockchain, we help you leverage innovation for competitive advantage.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section with Premium Form -->
+        <section id="contact" class="section">
+            <h2 class="section-title">Let's Connect</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p>Ready to start your next project? We'd love to hear from you. Drop us a message and we'll get back within 24 hours.</p>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">✉</div>
+                        <div>
+                            <h4>Email</h4>
+                            <p style="color: #aaa;">hello@velvet.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">📞</div>
+                        <div>
+                            <h4>Phone</h4>
+                            <p style="color: #aaa;">+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div>
+                            <h4>Studio</h4>
+                            <p style="color: #aaa;">123 Creative Ave, Design District, NY 10001</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder=" ">
+                        <label for="name">Full Name</label>
+                        <div class="error-message" id="nameError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder=" ">
+                        <label for="email">Email Address</label>
+                        <div class="error-message" id="emailError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="text" id="subject" placeholder=" ">
+                        <label for="subject">Subject</label>
+                        <div class="error-message" id="subjectError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <textarea id="message" placeholder=" "></textarea>
+                        <label for="message">Your Message</label>
+                        <div class="error-message" id="messageError"></div>
+                    </div>
+                    
+                    <button class="btn" onclick="submitForm()">Send Message</button>
+                    
+                    <div class="success-animation" id="successMessage">
+                        <div class="checkmark">✓</div>
+                        <h3>Thank You!</h3>
+                        <p>Your message has been sent. We'll contact you soon.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navMenu').classList.remove('active');
+            });
+        });
+
+        // Premium Slideshow
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dotsContainer = document.getElementById('dotsContainer');
+        
+        // Create dots
+        slides.forEach((_, index) => {
+            const dot = document.createElement('span');
+            dot.className = `dot ${index === 0 ? 'active' : ''}`;
+            dot.onclick = () => goToSlide(index);
+            dotsContainer.appendChild(dot);
+        });
+        
+        const dots = document.querySelectorAll('.dot');
+
+        function showSlide(index) {
+            if (index >= slides.length) index = 0;
+            if (index < 0) index = slides.length - 1;
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+            currentSlide = index;
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+        }
+
+        // Auto advance slides
+        setInterval(() => {
+            changeSlide(1);
+        }, 5000);
+
+        // Premium Accordion
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            // Close other accordions
+            document.querySelectorAll('.accordion-item').forEach(acc => {
+                acc.classList.remove('active');
+            });
+            
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // Premium Form Validation
+        function validateField(fieldId, errorId, validationFn) {
+            const field = document.getElementById(fieldId);
+            const errorDiv = document.getElementById(errorId);
+            const value = field.value.trim();
+            
+            const result = validationFn(value);
+            
+            if (result.isValid) {
+                field.classList.remove('error');
+                field.classList.add('valid');
+                errorDiv.classList.remove('show');
+                return true;
+            } else {
+                field.classList.add('error');
+                field.classList.remove('valid');
+                errorDiv.textContent = result.message;
+                errorDiv.classList.add('show');
+                return false;
+            }
+        }
+
+        // Validation rules
+        function validateName(value) {
+            if (!value) return { isValid: false, message: 'Name is required' };
+            if (value.length < 3) return { isValid: false, message: 'Name must be at least 3 characters' };
+            if (!/^[a-zA-Z\s]+$/.test(value)) return { isValid: false, message: 'Name can only contain letters' };
+            return { isValid: true };
+        }
+
+        function validateEmail(value) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!value) return { isValid: false, message: 'Email is required' };
+            if (!emailRegex.test(value)) return { isValid: false, message: 'Please enter a valid email' };
+            return { isValid: true };
+        }
+
+        function validateSubject(value) {
+            if (!value) return { isValid: false, message: 'Subject is required' };
+            if (value.length < 5) return { isValid: false, message: 'Subject must be at least 5 characters' };
+            return { isValid: true };
+        }
+
+        function validateMessage(value) {
+            if (!value) return { isValid: false, message: 'Message is required' };
+            if (value.length < 10) return { isValid: false, message: 'Message must be at least 10 characters' };
+            return { isValid: true };
+        }
+
+        // Real-time validation
+        document.getElementById('name').addEventListener('blur', () => 
+            validateField('name', 'nameError', validateName));
+        
+        document.getElementById('email').addEventListener('blur', () => 
+            validateField('email', 'emailError', validateEmail));
+        
+        document.getElementById('subject').addEventListener('blur', () => 
+            validateField('subject', 'subjectError', validateSubject));
+        
+        document.getElementById('message').addEventListener('blur', () => 
+            validateField('message', 'messageError', validateMessage));
+
+        // Form submission
+        function submitForm() {
+            const isNameValid = validateField('name', 'nameError', validateName);
+            const isEmailValid = validateField('email', 'emailError', validateEmail);
+            const isSubjectValid = validateField('subject', 'subjectError', validateSubject);
+            const isMessageValid = validateField('message', 'messageError', validateMessage);
+            
+            if (isNameValid && isEmailValid && isSubjectValid && isMessageValid) {
+                const successMessage = document.getElementById('successMessage');
+                successMessage.classList.add('show');
+                
+                // Clear form
+                document.getElementById('name').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('subject').value = '';
+                document.getElementById('message').value = '';
+                
+                // Remove validation classes
+                document.querySelectorAll('input, textarea').forEach(field => {
+                    field.classList.remove('valid', 'error');
+                });
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    successMessage.classList.remove('show');
+                }, 5000);
+            }
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
